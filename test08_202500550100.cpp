@@ -75,6 +75,7 @@ class Graph { // 无向图
         if (end == -1) {
             end = v;
         }
+
         vector<int> dist(v + 1, INT_MAX);
         dist[start] = 0;
         vector<bool> isFinished(v + 1, false);
