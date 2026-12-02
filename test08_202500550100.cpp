@@ -23,7 +23,6 @@ class Graph { // 无向图
 
     void printBfs(int firstNode = 1) {
         vector<bool> isVisited(v + 1, false);
-        isVisited[firstNode] = true;
 
         queue<int> nodeQueue;
         nodeQueue.push(firstNode);
@@ -31,13 +30,16 @@ class Graph { // 无向图
         while (!nodeQueue.empty()) {
             int cur = nodeQueue.front();
             nodeQueue.pop();
+            if (isVisited[cur] == true) {
+                continue;
+            }
+            isVisited[cur] = true;
             print(cur, isFirst);
             isFirst = false;
 
             for (int i = 1; i <= v; i++) {
                 if (!isVisited[i] && edgeWeight[cur][i] != INT_MAX) {
                     nodeQueue.push(i);
-                    isVisited[i] = true;
                 }
             }
         }
@@ -46,7 +48,6 @@ class Graph { // 无向图
 
     void printDfs(int firstNode = 1) {
         vector<bool> isVisited(v + 1, false);
-        isVisited[firstNode] = true;
 
         stack<int> nodeStack;
         bool isFirst = true;
@@ -54,13 +55,16 @@ class Graph { // 无向图
         while (!nodeStack.empty()) {
             int cur = nodeStack.top();
             nodeStack.pop();
+            if (isVisited[cur] == true) { // 注意：DFS 必须出栈再标记 isVisited，入栈就标记会提前锁死别的路能走到的点
+                continue;
+            }
+            isVisited[cur] = true;
             print(cur, isFirst);
             isFirst = false;
 
             for (int i = v; i >= 1; i--) { // 注意：栈是倒序遍历！
                 if (!isVisited[i] && edgeWeight[cur][i] != INT_MAX) {
                     nodeStack.push(i);
-                    isVisited[i] = true;
                 }
             }
         }
