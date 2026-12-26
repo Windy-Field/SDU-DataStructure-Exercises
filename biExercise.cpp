@@ -220,7 +220,7 @@ void linkLeaves(TreeNode *root, TreeNode *head) {
 
 // 例 12 判断是否为二叉搜索树
 bool isBST = true;
-TreeNode *previous = nullptr;
+TreeNode *previous = nullptr; // 非父子之间的传递必须使用全局变量或引用，不可用普通变量
 void checkBST(TreeNode *root) {
     if (root == nullptr) {
         return;
