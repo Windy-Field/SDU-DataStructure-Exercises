@@ -183,9 +183,7 @@ BiTreeNode *getBiTreeFromPreAndIn(const string &preString, const string &inStrin
 }
 
 // 判断字符是否为加、减、乘、除运算符，返回判断结果
-bool isOperator(char symbol) {
-    return symbol == '+' || symbol == '-' || symbol == '*' || symbol == '/';
-}
+bool isOperator(char symbol) { return symbol == '+' || symbol == '-' || symbol == '*' || symbol == '/'; }
 
 // 释放 root 指向的整棵树
 void destroyBiTree(BiTreeNode *root) {
