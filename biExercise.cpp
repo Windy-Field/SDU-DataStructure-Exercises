@@ -234,3 +234,21 @@ void checkBST(TreeNode *root) {
     previous = root;
     checkBST(root->right);
 }
+
+// 例 13 二叉搜索树的查找
+bool isFound = false;
+void findBST(TreeNode *root, int value) {
+    if (root == nullptr) {
+        return;
+    }
+    int curValue = root->value;
+    if (curValue == value) {
+        isFound = true;
+        return;
+    }
+    if (curValue > value) {
+        findBST(root->left, value);
+    } else if (curValue < value) {
+        findBST(root->right, value);
+    }
+}

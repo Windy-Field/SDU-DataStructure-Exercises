@@ -21,36 +21,38 @@ class Graph { // 无向图
     void createEdge(int m, int n, int w) { edgeWeight[m][n] = edgeWeight[n][m] = w; }
     void deleteEdge(int m, int n) { edgeWeight[m][n] = edgeWeight[n][m] = INT_MAX; }
 
-    void printBfs(int firstNode = 1) {
+    // 从 firstNode 开始打印 BFS 序列，返回无向图是否连通
+    bool printBfs(int firstNode = 1) {
         vector<bool> isVisited(v + 1, false);
 
         queue<int> nodeQueue;
+        // 入队时就标记，避免多个邻接点把同一个顶点重复加入队列
+        isVisited[firstNode] = true;
         nodeQueue.push(firstNode);
-        bool isFirst = true;
+        bool isFirst = true; // 用于打印
+        int count = 0;
         while (!nodeQueue.empty()) {
             int cur = nodeQueue.front();
             nodeQueue.pop();
-            if (isVisited[cur] == true) {
-                continue;
-            }
-            isVisited[cur] = true;
+            count = count + 1;
             print(cur, isFirst);
-            isFirst = false;
 
-            for (int i = 1; i <= v; i++) {
+            for (int i = 1; i <= v; i = i + 1) {
                 if (!isVisited[i] && edgeWeight[cur][i] != INT_MAX) {
+                    isVisited[i] = true;
                     nodeQueue.push(i);
                 }
             }
         }
         printf("\n");
+        return count == v;
     }
 
     void printDfs(int firstNode = 1) {
         vector<bool> isVisited(v + 1, false);
 
         stack<int> nodeStack;
-        bool isFirst = true;
+        bool isFirst = true; // 用于打印
         nodeStack.push(firstNode);
         while (!nodeStack.empty()) {
             int cur = nodeStack.top();
